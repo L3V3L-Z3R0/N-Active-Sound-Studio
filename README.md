@@ -1,12 +1,14 @@
 # N Active Sound Studio
 
-N Active Sound Studio(N ASS)는 그랜저의 순정 스피커로 가상 엔진음과 배기음을 들을 수 있게 만든 Gen5W용 Android 앱입니다. 실제 RPM과 가속 페달 값을 읽어 소리를 바꾸고, 변속음은 차량에서 읽은 단수가 바뀌는 시점에 맞춰 재생합니다.
+[English](README.en.md)
+
+N Active Sound Studio(N ASS)는 현대 그랜저(해외명 아제라·Azera)의 순정 스피커로 나만의 엔진 사운드를 만드는 Gen5W용 Android 앱입니다. 엔진음과 배기음을 고른 뒤 터보 회전음, 블로오프음, 변속 크랙, 팝앤뱅 등 차종에서 제공하는 효과를 원하는 만큼 섞을 수 있습니다. 각 효과를 따로 켜거나 끄고 음량을 맞춘 뒤, 마음에 드는 조합은 15개 프리셋에 저장하세요. 주행 중에는 실제 RPM과 가속 페달, 변속 단수에 맞춰 소리가 변합니다.
 
 현재 **0.11.0**에서 공식 지원하는 차량은 **2020년형 더 뉴 그랜저 IGPE 3.0 LPI**입니다. 기준 헤드유닛은 Gen5W V039, 품번은 `96560G8JA0`입니다.
 
 ## 그랜저에 설치하기
 
-신규 설치용 0.11.0은 APK, 음원팩, 화면 데이터팩을 함께 사용합니다. USB로 설치하려면 NEMESIS Manager를, 차량 내장 저장소에 팩을 두려면 PC의 ADB 설치기를 사용하세요. [그랜저 설치 안내](docs/grandeur-install.md)
+한국어판과 영문판 모두 전체 음원팩과 화면 데이터팩이 들어 있습니다. USB는 NEMESIS Manager로, 차량 내장 저장소는 PC의 ADB 설치기로 설치할 수 있습니다. [한국어 전체판](https://github.com/L3V3L-Z3R0/N-Active-Sound-Studio/releases/tag/v0.11.0) · [영문 전체판](https://github.com/L3V3L-Z3R0/N-Active-Sound-Studio/releases/tag/v0.11.0-en) · [설치 안내](docs/grandeur-install.md)
 
 ## 음량은 어디서 조절하나요?
 
