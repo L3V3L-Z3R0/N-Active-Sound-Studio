@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 import zipfile
 
 
@@ -132,6 +133,22 @@ def build(args, output, work):
     classes.mkdir()
     # javac argument files avoid host command-line limits in long checkout paths.
     sources = sorted((APP / 'src').rglob('*.java'))
+    manifest = APP / 'AndroidManifest.xml'
+    if args.language == 'en':
+        default_language = APP / 'src/com/grandeur5w/activesound/StudioLanguage.java'
+        language_class = work / 'StudioLanguage.java'
+        language_class.write_text('package com.grandeur5w.activesound;\n'
+                                  'final class StudioLanguage {\n'
+                                  '    static final boolean ENGLISH = true;\n'
+                                  '    private StudioLanguage() { }\n'
+                                  '}\n', encoding='utf-8')
+        sources[sources.index(default_language)] = language_class
+        android = 'http://schemas.android.com/apk/res/android'
+        ET.register_namespace('android', android)
+        document = ET.parse(manifest)
+        document.getroot().find('application').set('{' + android + '}label', 'N Active Sound Studio')
+        manifest = work / 'AndroidManifest.xml'
+        document.write(manifest, encoding='utf-8', xml_declaration=True)
     source_list = work / 'sources.txt'
     source_list.write_text(''.join('"' + p.as_posix().replace('"', '\\"') + '"\n'
                                    for p in sources), encoding='utf-8')
@@ -147,7 +164,7 @@ def build(args, output, work):
     payload['classes.dex'] = (work / 'classes.dex').read_bytes()
     base = work / 'resources.apk'
     aapt = executable(tools, 'aapt2')
-    run(aapt, 'link', '-I', platform, '--manifest', APP / 'AndroidManifest.xml',
+    run(aapt, 'link', '-I', platform, '--manifest', manifest,
         '--min-sdk-version', API, '--target-sdk-version', API, '-o', base)
     with zipfile.ZipFile(base) as z:
         for name in z.namelist():
@@ -181,6 +198,7 @@ def main():
     parser.add_argument('--ndk', type=Path, help='Android NDK r25c installation')
     parser.add_argument('--cc', type=Path, help='Optional equivalent Clang cross-compiler')
     parser.add_argument('--assets', type=Path, help='Use an external matching embedded assets directory')
+    parser.add_argument('--language', choices=('ko', 'en'), default='ko', help='Application display language')
     args = parser.parse_args()
     output = args.output.resolve()
     if output.suffix.lower() != '.apk':

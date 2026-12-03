@@ -23,7 +23,7 @@ public final class PortService extends Service{
   latestStart=id;PortController c=PortController.get(this);ownedSession=c.session;watchWake=c.vehicleHardware;
   Intent open=new Intent(this,StudioActivity.class);
   Notification n=new Notification.Builder(this).setSmallIcon(android.R.drawable.ic_media_play)
-   .setContentTitle("N 액티브 사운드 스튜디오").setContentText("시동 음원 준비 · 사운드는 앱에서 ON/OFF")
+   .setContentTitle(EnglishUi.text("N 액티브 사운드 스튜디오")).setContentText(EnglishUi.text("시동 음원 준비 · 사운드는 앱에서 ON/OFF"))
    .setContentIntent(PendingIntent.getActivity(this,0,open,PendingIntent.FLAG_UPDATE_CURRENT)).setOngoing(true).build();
   startForeground(104,n);
   if(watchWake&&(i==null||PREPARE.equals(i.getAction())))c.requestStartupPreparation();

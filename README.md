@@ -1,5 +1,7 @@
 # N Active Sound Studio
 
+[English](README.en.md)
+
 N Active Sound Studio(N ASS)는 그랜저의 순정 스피커로 가상 엔진음과 배기음을 들을 수 있게 만든 Gen5W용 Android 앱입니다. 실제 RPM과 가속 페달 값을 읽어 소리를 바꾸고, 변속음은 차량에서 읽은 단수가 바뀌는 시점에 맞춰 재생합니다.
 
 현재 **0.11.0**에서 공식 지원하는 차량은 **2020년형 더 뉴 그랜저 IGPE 3.0 LPI**입니다. 기준 헤드유닛은 Gen5W V039, 품번은 `96560G8JA0`입니다.
@@ -45,6 +47,8 @@ Python 3.9 이상, JDK 17 이상, Android SDK Platform 19, Android SDK Build-Too
 ```sh
 python3 build.py
 ```
+
+영문 앱은 `python3 build.py --language en`으로 빌드합니다. 한국어판과 영문판은 같은 음원팩과 프리셋 형식을 사용합니다. [영문 설치 안내](docs/grandeur-install.en.md)
 
 APK는 `build/Studio-unsigned.apk`에, 데모 음원팩과 화면 데이터팩은 `build/packs/`에 생성됩니다. APK를 배포할 때는 Android SDK의 zipalign과 apksigner를 사용하세요. 기존 설치본을 업데이트하려면 서명 인증서가 일치해야 합니다.
 
