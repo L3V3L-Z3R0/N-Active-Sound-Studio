@@ -1,6 +1,6 @@
 # N Active Sound Studio
 
-[English](README.en.md)
+[English ↓](#english)
 
 N Active Sound Studio(N ASS)는 현대 그랜저(해외명 아제라·Azera)의 순정 스피커로 나만의 엔진 사운드를 만드는 Gen5W용 Android 앱입니다. 엔진음과 배기음을 고른 뒤 터보 회전음, 블로오프음, 변속 크랙, 팝앤뱅 등 차종에서 제공하는 효과를 원하는 만큼 섞을 수 있습니다. 각 효과를 따로 켜거나 끄고 음량을 맞춘 뒤, 마음에 드는 조합은 15개 프리셋에 저장하세요. 주행 중에는 실제 RPM과 가속 페달, 변속 단수에 맞춰 소리가 변합니다.
 
@@ -74,3 +74,67 @@ Gen5W 내연기관차(ICE), 전기차(EV), 하이브리드차(HEV) 모두 개발
 전기차라면 차속과 페달로 사운드용 RPM과 가상 변속을 계산할 수 있고, 하이브리드차라면 전기 주행에서 엔진이 켜지는 순간 두 소리를 어떻게 이을지 정할 수 있습니다. 차종별 설정 위치와 테스트 방법은 [차량 지원 기여 가이드](CONTRIBUTING.md)에 정리해 뒀습니다.
 
 공식 앱에도 넣고 싶은 변경이 있으면 `main`을 대상으로 PR을 보내 주세요. 코드와 해당 차량에서 테스트한 결과를 직접 확인한 뒤 병합합니다.
+
+---
+
+## English
+
+With N Active Sound Studio (N ASS), you can build your own engine sound for the Hyundai Grandeur (Azera) and hear it through the factory speakers. Choose an engine and exhaust sound, then mix in turbo whine, a blow-off valve, shift cracks or overrun pops, depending on the selected car. Turn each effect on or off, adjust its volume, and save up to 15 favorite mixes. The sound follows measured engine RPM, accelerator position and gear changes as you drive.
+
+Version **0.11.0** targets the **2020 Grandeur IGPE 3.0 LPI** with a Korean Gen5W head unit, part number `96560G8JA0`, running `IGPE21.KOR.S5W_M.V039.001.260902`. The 600 cars in the sound catalog are choices you can listen to on this Grandeur.
+
+### Install the English edition
+
+Use `N-Active-Sound-Studio-0.11.0-Grandeur-Full-EN.zip`. The maintainer publishes the English package under the `v0.11.0-en` release tag. It includes the signed app and both packs. Use a USB drive with NEMESIS Manager, or install to the head unit’s internal storage from a computer with ADB. [English release](https://github.com/L3V3L-Z3R0/N-Active-Sound-Studio/releases/tag/v0.11.0-en) · [Installation guide](https://github.com/L3V3L-Z3R0/N-Active-Sound-Studio/blob/v0.11.0-en/docs/grandeur-install.en.md)
+
+The official Korean and English editions share the app ID, signing certificate and packs. You can install either edition over the other and keep your profiles and presets.
+
+### Set the volume
+
+The Grandeur plays N ASS through the factory navigation guidance volume channel. Changing the guidance level in the navigation settings also changes how loud N ASS sounds. To keep route instructions at your usual level, use the app’s master volume to adjust the engine and exhaust together. A dedicated output channel with independent volume control is under investigation.
+
+### Choose a sound
+
+Select a brand and a car. The main screen shows its picture and specifications. Open **Sound configuration** to see the available choices. The default configuration appears first, followed by Sound Type 01 and Sound Type 02. The full release has **39 brands, 600 cars and 1,774 sound configurations**.
+
+- **Engine and exhaust** have independent power and volume controls. Preview either channel on its own. When more than one recording is available, select it by number.
+- **Interior and exterior sound** change the balance between the engine, exhaust and transmission. Cars with matching data also use different filters and reverb.
+- **15 presets** store the car, sound configuration, effects and master volume. Tap a saved preset on the main screen to recall it and turn the sound on.
+- **Effects** include turbo spool, blow-off, backfire, overrun pops and burbles, anti-lag, shift crack, transmission whine, supercharger whine, the rev limiter and EV motor/reverse sounds. Availability depends on the car and its sound configuration. Each effect has its own controls and reset button. For example, you can change how often overrun pops fire and how long a burst lasts. Turbo and supercharger effects respond to RPM and pedal input.
+
+### Try REV while parked
+
+Stop the car and select P or N, then turn on REV mode. The simulated engine idles at 680 RPM. Hold REV for 60% throttle and automatic shifts, release it to coast, or hold REV Brake for faster deceleration. You can compare shift sounds and overrun settings without driving.
+
+### Build from source
+
+Install Python 3.9 or later, JDK 17 or later, Android SDK Platform 19, Android SDK Build-Tools with aapt2 and D8, and Android NDK r25c. Set `JAVA_HOME` and `ANDROID_HOME` and run the following from the project directory.
+
+```sh
+git fetch origin tag v0.11.0-en
+git switch --detach v0.11.0-en
+python3 build.py --language en
+```
+
+The default source build generates a small catalog for a fictional **Studio Coupe 01**, with synthesized idle, acceleration and deceleration recordings for both engine and exhaust. It writes an unsigned APK to `build/Studio-unsigned.apk` and the two matching packs to `build/packs/`. The Korean interface is the default when you omit the language option. Use Android SDK zipalign and apksigner when preparing your own signed release.
+
+To check vehicle profiles, saved selections, REV controls and the generated catalog, put `java` and `javac` on your path and run these checks.
+
+```sh
+python3 tests/check_runtime.py
+python3 -m unittest discover -s demo
+```
+
+#### Build with your own catalog
+
+If you maintain a catalog, pass its embedded assets directory to the builder. Its audio pack and screen data pack must match the names and hashes recorded in the APK.
+
+```sh
+python3 build.py --language en --assets ./owner-inputs/assets --output ./build/full/Studio-unsigned.apk
+```
+
+On the head unit, the app reads these packs from `/storage/upgrade/active-sound/packs` or `/storage/usb0/ActiveSound/packs`.
+
+### Add another vehicle
+
+Developers are welcome to add support for ICE, electric and hybrid vehicles in their forks. Start with the compatibility report in the app’s storage screen and the vehicle profile used by the Grandeur. If you want your changes in the main project, open a pull request against `main` with the vehicle, firmware and test results. The maintainer reviews and merges the change. [Vehicle contribution guide](https://github.com/L3V3L-Z3R0/N-Active-Sound-Studio/blob/v0.11.0-en/CONTRIBUTING.en.md)
