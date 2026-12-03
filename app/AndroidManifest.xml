@@ -1,0 +1,33 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.grandeur5w.activesound" android:versionCode="62" android:versionName="0.11.0-compatibility">
+ <uses-sdk android:minSdkVersion="19" android:targetSdkVersion="19"/>
+ <permission android:name="com.grandeur5w.activesound.permission.CONTROL_POWER" android:protectionLevel="signature"/>
+ <uses-permission android:name="com.grandeur5w.activesound.permission.CONTROL_POWER"/>
+ <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+ <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+ <application android:debuggable="false" android:largeHeap="true" android:label="N 액티브 사운드 스튜디오" android:allowBackup="false" android:hardwareAccelerated="true" android:theme="@android:style/Theme.Holo.NoActionBar.Fullscreen">
+  <uses-library android:name="automotive" android:required="false"/>
+  <uses-library android:name="com.hkmc.ext.hcan" android:required="false"/>
+  <meta-data android:name="com.grandeur5w.activesound.CONTROL_POWER_VERSION" android:value="1"/>
+  <activity android:name=".StudioActivity" android:process=":studio" android:launchMode="singleTask" android:screenOrientation="landscape" android:exported="true" android:configChanges="keyboardHidden|orientation|screenSize">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity>
+  <meta-data android:name="com.grandeur5w.activesound.PERFORMANCE_LINK_VERSION" android:value="1"/>
+  <service android:name=".PerformancePowerService" android:exported="true" android:permission="com.grandeur5w.activesound.permission.CONTROL_POWER"/>
+  <service android:name=".PortService" android:exported="false"/>
+  <service android:name=".PackVerificationService" android:exported="false"/>
+  <receiver android:name=".PackVerificationReceiver" android:exported="true" android:permission="android.permission.DUMP"/>
+  <receiver android:name=".PowerControlReceiver" android:exported="true" android:permission="com.grandeur5w.activesound.permission.CONTROL_POWER"/>
+  <receiver android:name=".StudioWakeReceiver" android:exported="true">
+   <intent-filter>
+    <action android:name="android.intent.action.BOOT_COMPLETED"/>
+    <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+    <action android:name="com.hkmc.intent.action.SYSTEM_POWERON"/>
+    <action android:name="com.mobis.intent.action.SCREEN_ON"/>
+   </intent-filter>
+   <intent-filter>
+    <action android:name="android.intent.action.MEDIA_MOUNTED"/>
+    <data android:scheme="file"/>
+   </intent-filter>
+  </receiver>
+ </application>
+</manifest>

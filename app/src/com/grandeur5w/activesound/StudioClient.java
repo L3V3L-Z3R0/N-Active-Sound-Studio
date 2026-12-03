@@ -1,0 +1,17 @@
+package com.grandeur5w.activesound;
+import android.content.*;import android.os.*;import org.json.*;
+/** UI-process proxy. Never creates PortController, vehicle readers, mixer or AudioTrack. */
+final class StudioClient implements StudioConnection {
+ interface Factory{StudioConnection connect(Context context);}static Factory factory;
+ static StudioConnection connect(Context context){return factory==null?new StudioClient(context):factory.connect(context);}
+ private final Context context;private final Handler main=new Handler(Looper.getMainLooper());private JSONObject snapshot=new JSONObject();private volatile Messenger remote;private boolean bound,shown=true;private volatile boolean closed;
+ private final Messenger incoming=new Messenger(new Handler(Looper.getMainLooper()){public void handleMessage(Message m){if(closed||m.what!=StudioWire.MODEL&&m.what!=StudioWire.STATE)return;try{StudioWire.apply(snapshot,StudioWire.decode(m.getData().getByteArray("payload"),m.what==StudioWire.MODEL),m.what==StudioWire.MODEL);}catch(Exception e){disconnected("화면 연결 오류");}}});
+ private final ServiceConnection connection=new ServiceConnection(){public void onServiceConnected(ComponentName n,IBinder binder){remote=new Messenger(binder);if(shown)send(StudioWire.HELLO,null,null);}public void onServiceDisconnected(ComponentName n){remote=null;disconnected("오디오 연결 대기");}};
+ StudioClient(Context c){context=c.getApplicationContext();disconnected("오디오 연결 중");new Thread(new Runnable(){public void run(){try{final JSONObject catalog=new JSONObject(new String(LabWave.bytes(context.getAssets().open("library/runtime-ui.json")),"UTF-8"));main.post(new Runnable(){public void run(){if(!closed)try{snapshot.put("brands",catalog.getJSONArray("brands")).put("vehicles",catalog.getJSONArray("vehicles"));}catch(Exception ignored){}}});}catch(Exception e){main.post(new Runnable(){public void run(){disconnected("차량 목록 읽기 실패");}});}}},"studio-ui-catalog").start();bound=context.bindService(new Intent(context,PortService.class),connection,Context.BIND_AUTO_CREATE);if(!bound)disconnected("오디오 서비스 연결 실패");}
+ private void disconnected(final String status){if(Looper.myLooper()!=Looper.getMainLooper()){main.post(new Runnable(){public void run(){disconnected(status);}});return;}try{JSONObject s=snapshot.optJSONObject("state");if(s==null)s=new JSONObject();s.put("ready",false).put("status",status);snapshot.put("state",s);}catch(Exception ignored){}}
+ private void send(int what,String action,JSONObject args){Messenger destination=remote;if(destination==null||closed)return;try{Message message=Message.obtain(null,what);message.replyTo=incoming;if(action!=null){Bundle data=new Bundle();data.putString("action",action);data.putString("args",args==null?"{}":args.toString());message.setData(data);}destination.send(message);}catch(RemoteException e){remote=null;disconnected("오디오 연결 대기");}}
+ public JSONObject model(){return snapshot;}
+ public void dispatch(String action,JSONObject args){if(remote==null)throw new IllegalStateException("오디오 서비스 연결 중");if(!StudioWire.action(action))throw new IllegalArgumentException("지원하지 않는 화면 명령: "+action);send(StudioWire.ACTION,action,args);}
+ public void visible(boolean value){shown=value;send(value?StudioWire.HELLO:StudioWire.HIDE,null,null);}
+ public void close(){if(closed)return;send(StudioWire.HIDE,null,null);closed=true;if(bound){context.unbindService(connection);bound=false;}}
+}

@@ -1,0 +1,6 @@
+package com.grandeur5w.activesound;
+import android.content.*;import android.os.SystemClock;
+/** Signature permission remains enforced by manifest; explicit same-package service handoff. */
+public final class PowerControlReceiver extends BroadcastReceiver{
+ @Override public void onReceive(Context context,Intent request){if(isOrderedBroadcast()){setResultCode(0);setResultData("REJECTED");}if(request==null||!PowerControlContract.TOGGLE.equals(request.getAction())||!new ComponentName(context,PowerControlReceiver.class).equals(request.getComponent()))return;String id=PowerControlContract.requestId(request);if(id==null)return;long issued=PowerControlContract.issuedAt(request);if(!PowerControlContract.fresh(issued,SystemClock.elapsedRealtime())){PowerControlContract.result(context,id,issued,"EXPIRED",PortController.get(context).engineStatus);return;}Intent next=new Intent(context,PortService.class).setAction(PowerControlContract.TOGGLE).putExtra(PowerControlContract.EXTRA_VERSION,1).putExtra(PowerControlContract.EXTRA_ID,id).putExtra(PowerControlContract.EXTRA_ELAPSED,issued);try{if(context.startService(next)!=null&&isOrderedBroadcast()){setResultCode(-1);setResultData("ENQUEUED");}}catch(RuntimeException e){PowerControlContract.result(context,id,issued,"BLOCKED_CLEANUP",PortController.get(context).engineStatus);}}
+}
