@@ -1,5 +1,15 @@
 # N Active Sound Studio
 
+## 개발 중단 안내 · Development discontinued
+
+N ASS를 찾아주셔서 감사합니다. 교통사고로 차를 폐차하게 되어 개발을 중단했습니다.
+
+현재 버전은 아제라(그랜저)에서만 사용할 수 있습니다. 소스 코드는 GitHub에 공개해 두었습니다. 다른 차종에서 N ASS를 사용하고 싶으시다면 이 저장소를 포크해 해당 차종에 맞게 개발을 이어가 주세요.
+
+Thank you for your interest in N ASS. I’ve stopped development because my car was totaled in a traffic accident.
+
+The current version only supports the Hyundai Azera (Grandeur). I’ve made the source code available on GitHub. If you’d like to use N ASS in another vehicle, you’re welcome to fork the repository and add support for your model.
+
 [한국어](README.md)
 
 With N Active Sound Studio (N ASS), you can build your own engine sound for the Hyundai Grandeur (Azera) and hear it through the factory speakers. Choose an engine and exhaust sound, then mix in turbo whine, a blow-off valve, shift cracks or overrun pops, depending on the selected car. Turn each effect on or off, adjust its volume, and save up to 15 favorite mixes. The sound follows measured engine RPM, accelerator position and gear changes as you drive.

@@ -1,5 +1,15 @@
 # N Active Sound Studio
 
+## 개발 중단 안내 · Development discontinued
+
+N ASS를 찾아주셔서 감사합니다. 교통사고로 차를 폐차하게 되어 개발을 중단했습니다.
+
+현재 버전은 아제라(그랜저)에서만 사용할 수 있습니다. 소스 코드는 GitHub에 공개해 두었습니다. 다른 차종에서 N ASS를 사용하고 싶으시다면 이 저장소를 포크해 해당 차종에 맞게 개발을 이어가 주세요.
+
+Thank you for your interest in N ASS. I’ve stopped development because my car was totaled in a traffic accident.
+
+The current version only supports the Hyundai Azera (Grandeur). I’ve made the source code available on GitHub. If you’d like to use N ASS in another vehicle, you’re welcome to fork the repository and add support for your model.
+
 [English ↓](#english)
 
 N Active Sound Studio(N ASS)는 현대 그랜저(해외명 아제라·Azera)의 순정 스피커로 나만의 엔진 사운드를 만드는 Gen5W용 Android 앱입니다. 엔진음과 배기음을 고른 뒤 터보 회전음, 블로오프음, 변속 크랙, 팝앤뱅 등 차종에서 제공하는 효과를 원하는 만큼 섞을 수 있습니다. 각 효과를 따로 켜거나 끄고 음량을 맞춘 뒤, 마음에 드는 조합은 15개 프리셋에 저장하세요. 주행 중에는 실제 RPM과 가속 페달, 변속 단수에 맞춰 소리가 변합니다.
