@@ -18,7 +18,7 @@ N Active Sound Studio(N ASS)는 현대 그랜저(해외명 아제라·Azera)의 
 
 ## 그랜저에 설치하기
 
-한국어판과 영문판 모두 전체 음원팩과 화면 데이터팩이 들어 있습니다. USB는 NEMESIS Manager로, 차량 내장 저장소는 PC의 ADB 설치기로 설치할 수 있습니다. [한국어 전체판](https://github.com/L3V3L-Z3R0/N-Active-Sound-Studio/releases/tag/v0.11.0) · [영문 전체판](https://github.com/L3V3L-Z3R0/N-Active-Sound-Studio/releases/tag/v0.11.0-en) · [설치 안내](docs/grandeur-install.md)
+한국어판과 영문판 모두 전체 음원팩과 화면 데이터팩이 들어 있습니다. 전체 ZIP을 PC에서 풀고 동봉된 ADB 설치기를 실행하세요. 앱과 두 데이터팩이 차량에 저장되므로 재생할 때는 PC를 연결해 둘 필요가 없습니다. 공개판의 실차 설치와 재생은 아직 확인하지 못했습니다. [한국어 전체판](https://github.com/L3V3L-Z3R0/N-Active-Sound-Studio/releases/tag/v0.11.0) · [영문 전체판](https://github.com/L3V3L-Z3R0/N-Active-Sound-Studio/releases/tag/v0.11.0-en) · [설치 안내](docs/grandeur-install.md)
 
 ## 음량은 어디서 조절하나요?
 
@@ -75,7 +75,7 @@ python3 -m unittest discover -s demo
 python3 build.py --assets ./owner-inputs/assets --output ./build/full/Studio-unsigned.apk
 ```
 
-이 빌드에는 같은 카탈로그의 `.aspack` 음원팩과 화면 데이터 ZIP이 필요합니다. 두 파일의 이름과 해시는 APK에 기록된 값과 일치해야 합니다. 앱은 헤드유닛의 `/storage/upgrade/active-sound/packs` 또는 `/storage/usb0/ActiveSound/packs`에서 두 팩을 읽습니다. 음원·사진·고지 문서는 해당 카탈로그의 이용 조건에 따라 관리하세요.
+이 빌드에는 같은 카탈로그의 `.aspack` 음원팩과 화면 데이터 ZIP이 필요합니다. 두 파일의 이름과 해시는 APK에 기록된 값과 일치해야 합니다. ADB 설치기는 두 팩을 헤드유닛의 `/storage/upgrade/active-sound/packs`에 저장합니다. 음원·사진·고지 문서는 해당 카탈로그의 이용 조건에 따라 관리하세요.
 
 ## 다른 차량 지원하기
 
@@ -95,7 +95,7 @@ Version **0.11.0** targets the **2020 Grandeur IGPE 3.0 LPI** with a Korean Gen5
 
 ### Install the English edition
 
-Use `N-Active-Sound-Studio-0.11.0-Grandeur-Full-EN.zip`. The maintainer publishes the English package under the `v0.11.0-en` release tag. It includes the signed app and both packs. Use a USB drive with NEMESIS Manager, or install to the head unit’s internal storage from a computer with ADB. [English release](https://github.com/L3V3L-Z3R0/N-Active-Sound-Studio/releases/tag/v0.11.0-en) · [Installation guide](https://github.com/L3V3L-Z3R0/N-Active-Sound-Studio/blob/v0.11.0-en/docs/grandeur-install.en.md)
+Download the full English ZIP, extract it on your computer and run the included ADB installer. It installs the app and both packs on the head unit. You can disconnect your computer once installation finishes. I haven’t verified installation or playback in a car with this public build. [English release](https://github.com/L3V3L-Z3R0/N-Active-Sound-Studio/releases/tag/v0.11.0-en) · [ADB installation guide](docs/grandeur-install.en.md)
 
 The official Korean and English editions share the app ID, signing certificate and packs. You can install either edition over the other and keep your profiles and presets.
 
@@ -143,7 +143,7 @@ If you maintain a catalog, pass its embedded assets directory to the builder. It
 python3 build.py --language en --assets ./owner-inputs/assets --output ./build/full/Studio-unsigned.apk
 ```
 
-On the head unit, the app reads these packs from `/storage/upgrade/active-sound/packs` or `/storage/usb0/ActiveSound/packs`.
+The ADB installer stores both packs in `/storage/upgrade/active-sound/packs` on the head unit.
 
 ### Add another vehicle
 

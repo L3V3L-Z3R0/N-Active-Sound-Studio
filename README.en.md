@@ -18,7 +18,7 @@ Version **0.11.0** targets the **2020 Grandeur IGPE 3.0 LPI** with a Korean Gen5
 
 ## Install the English edition
 
-Use `N-Active-Sound-Studio-0.11.0-Grandeur-Full-EN.zip`. The maintainer publishes the English package under the `v0.11.0-en` release tag. It includes the signed app and both packs. Use a USB drive with NEMESIS Manager, or install to the head unit’s internal storage from a computer with ADB. [English release](https://github.com/L3V3L-Z3R0/N-Active-Sound-Studio/releases/tag/v0.11.0-en) · [Installation guide](https://github.com/L3V3L-Z3R0/N-Active-Sound-Studio/blob/v0.11.0-en/docs/grandeur-install.en.md)
+Download the full English ZIP, extract it on your computer and run the included ADB installer. It installs the app and both packs on the head unit. You can disconnect your computer once installation finishes. I haven’t verified installation or playback in a car with this public build. [English release](https://github.com/L3V3L-Z3R0/N-Active-Sound-Studio/releases/tag/v0.11.0-en) · [ADB installation guide](docs/grandeur-install.en.md)
 
 The official Korean and English editions share the app ID, signing certificate and packs. You can install either edition over the other and keep your profiles and presets.
 
@@ -66,7 +66,7 @@ If you maintain a catalog, pass its embedded assets directory to the builder. It
 python3 build.py --language en --assets ./owner-inputs/assets --output ./build/full/Studio-unsigned.apk
 ```
 
-On the head unit, the app reads these packs from `/storage/upgrade/active-sound/packs` or `/storage/usb0/ActiveSound/packs`.
+The ADB installer stores both packs in `/storage/upgrade/active-sound/packs` on the head unit.
 
 ## Add another vehicle
 

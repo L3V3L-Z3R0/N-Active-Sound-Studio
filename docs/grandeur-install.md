@@ -2,18 +2,13 @@
 
 대상은 **2020년형 더 뉴 그랜저 IGPE 3.0 LPI**입니다. 헤드유닛 품번은 `96560G8JA0`, 소프트웨어는 `IGPE21.KOR.S5W_M.V039.001.260902`입니다. 설치팩에 들어 있는 600개 차종은 앱에서 선택할 수 있는 사운드입니다.
 
-이 버전은 **신규 설치용**입니다. 예전 개인 개발판을 쓰고 있다면 그 설치를 유지하세요. 이번 APK의 배포 인증서가 달라 Android에서 기존 앱 위에 설치할 수 없습니다. 별도 N Performance 앱의 전원 버튼도 두 앱의 서명이 일치해야 작동합니다. N Active Sound Studio 안에서는 자체 전원 버튼을 쓸 수 있습니다.
+이 버전은 **신규 설치용**입니다. 예전 개인 개발판을 쓰고 있다면 그 설치를 유지하세요. 이번 APK의 배포 인증서가 달라 Android에서 기존 앱 위에 설치할 수 없습니다. 별도 N Performance Dash 앱의 전원 버튼도 두 앱의 서명이 일치해야 작동합니다. N Active Sound Studio 안에서는 자체 전원 버튼을 쓸 수 있습니다.
 
-## USB로 설치
+## PC에서 ADB로 설치하기
 
-1. PC에서 전체 설치 ZIP을 풉니다. USB 최상위에 `N-Active-Sound-Studio-0.11.0-Grandeur-Nemesis.zip`을 복사합니다.
-2. 같은 USB에 `ActiveSound` 폴더를 만들고 압축에서 나온 `packs` 폴더를 통째로 넣습니다. 최종 경로는 `ActiveSound/packs/`입니다.
-3. 정차 상태에서 차량에 USB를 연결합니다. 설치되어 있는 NEMESIS Manager에서 이름이 `-Nemesis.zip`으로 끝나는 파일을 선택해 설치합니다.
-4. 앱의 **음원 저장소**에서 **USB 저장소**를 선택합니다. 검사가 끝나면 차량을 고르고 **사운드 켜기**를 누릅니다. USB에서 재생하는 동안은 USB를 연결해 두세요.
+[한국어 릴리스](https://github.com/L3V3L-Z3R0/N-Active-Sound-Studio/releases/tag/v0.11.0)의 **Assets**에서 `N-Active-Sound-Studio-0.11.0-Grandeur-Full.zip`을 받으세요. 영문판은 [영문 설치 안내](grandeur-install.en.md)를 참고하세요.
 
-## 내장 저장소에 설치
-
-USB 포트를 CarPlay에 쓸 때는 내장 저장소가 편합니다. PC에 Python 3.9 이상과 Android SDK Platform-Tools를 준비하세요. [Android Platform-Tools 다운로드](https://developer.android.com/tools/releases/platform-tools)
+앱과 두 데이터팩을 헤드유닛에 설치합니다. 설치가 끝나면 PC 연결을 해제하고 같은 포트에 CarPlay를 연결할 수 있습니다. PC에 Python 3.9 이상과 Android SDK Platform-Tools를 준비하세요. [Android Platform-Tools 다운로드](https://developer.android.com/tools/releases/platform-tools)
 
 전체 ZIP을 풀고 그 폴더에서 아래 명령으로 파일을 먼저 검사합니다.
 
